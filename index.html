@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LetterTrack — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{--bg:#fbf6f0;--bg2:#f4ece2;--surface:#fff;--border:#e9ddcf;--ink:#1a1714;--ink2:#3d3830;--muted:#796f65;--light:#a89e92;--crimson:#b8001a;--crimson-dark:#900014;--crimson-soft:rgba(184,0,26,.10);--red:#dc2626;--red-soft:rgba(220,38,38,.10);--purple:#7c3aed;--purple-soft:rgba(124,58,237,.10);--amber:#b86000;--amber-soft:rgba(184,96,0,.12);--teal:#0d8a6a;--teal-soft:rgba(13,138,106,.11);--gold:#b8882a;--shadow:0 8px 30px rgba(35,20,10,.08);--shadow-lg:0 24px 70px rgba(35,20,10,.18);--radius:18px;--radius-sm:10px;--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Geist',system-ui,sans-serif;--font-mono:'Geist Mono',monospace}
+    *{box-sizing:border-box;margin:0;padding:0} body{font-family:var(--font-body);background:radial-gradient(circle at 12% 0,rgba(184,0,26,.10),transparent 30%),linear-gradient(180deg,var(--bg),#fff);color:var(--ink);min-height:100vh}.topbar{position:sticky;top:0;z-index:20;height:66px;padding:0 26px;background:rgba(251,246,240,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}.brand{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--ink);display:flex;gap:10px;align-items:center;text-decoration:none}.brand span{color:var(--crimson)}.brand-icon{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--crimson),#d08b28);color:#fff;display:grid;place-items:center}.nav{display:flex;gap:8px;align-items:center}.nav a,.nav button{border:1px solid transparent;background:transparent;text-decoration:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer}.nav a:hover,.nav button:hover{background:#fff;border-color:var(--border);color:var(--ink)}.nav .active{color:var(--crimson);background:var(--crimson-soft);border-color:rgba(184,0,26,.18)}.page{max-width:1120px;margin:0 auto;padding:34px 22px 70px}.hero{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:24px}.eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--crimson);display:flex;align-items:center;gap:8px;margin-bottom:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(13,138,106,.12)}h1{font-family:var(--font-display);font-size:clamp(34px,5vw,58px);line-height:1}.hero p{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.7;max-width:580px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-size:13px;font-weight:700;display:inline-flex;gap:8px;align-items:center;text-decoration:none;cursor:pointer}.btn-primary{background:var(--crimson);color:#fff;box-shadow:0 10px 24px rgba(184,0,26,.17)}.btn-primary:hover{background:var(--crimson-dark)}.btn-outline{background:#fff;color:var(--ink2);border:1.5px solid var(--border)}.btn-outline:hover{border-color:rgba(184,0,26,.35);color:var(--crimson)}.alert{display:none;background:linear-gradient(135deg,#fff,#fff7f3);border:1px solid rgba(220,38,38,.22);border-left:6px solid var(--red);border-radius:var(--radius);padding:17px 18px;margin-bottom:20px;box-shadow:var(--shadow)}.alert.show{display:flex;align-items:flex-start;gap:14px}.alert i{font-size:24px;color:var(--red)}.alert strong{display:block;font-size:15px}.alert p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:3px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin:22px 0}.stat{background:rgba(255,255,255,.86);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--teal)}.stat.overdue:before{background:var(--red)}.stat.today:before{background:var(--purple)}.stat.soon:before{background:var(--amber)}.stat.total:before{background:var(--crimson)}.stat .icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);margin-bottom:12px}.stat.overdue .icon{background:var(--red-soft);color:var(--red)}.stat.today .icon{background:var(--purple-soft);color:var(--purple)}.stat.soon .icon{background:var(--amber-soft);color:var(--amber)}.stat.total .icon{background:var(--crimson-soft);color:var(--crimson)}.num{font-family:var(--font-display);font-size:42px;font-weight:700;line-height:1}.label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.grid{display:grid;grid-template-columns:1.55fr .9fr;gap:18px}.card{background:rgba(255,255,255,.88);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.card-header{padding:17px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}.card-header h2{font-family:var(--font-display);font-size:22px}.card-body{padding:14px}.letter-list{display:grid;gap:10px}.letter{border:1px solid var(--border);background:#fff;border-radius:14px;padding:13px 14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.letter.overdue{border-left:5px solid var(--red);background:linear-gradient(90deg,rgba(220,38,38,.08),#fff 50%)}.letter.today{border-left:5px solid var(--purple);background:linear-gradient(90deg,rgba(124,58,237,.08),#fff 50%)}.letter.soon{border-left:5px solid var(--amber);background:linear-gradient(90deg,rgba(184,96,0,.08),#fff 50%)}.letter strong{display:block;font-size:14px;color:var(--ink)}.letter span{display:block;font-size:12px;color:var(--muted);margin-top:2px}.pill{display:inline-flex;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}.pill-overdue{background:var(--red-soft);color:var(--red)}.pill-today{background:var(--purple-soft);color:var(--purple)}.pill-soon{background:var(--amber-soft);color:var(--amber)}.pill-ok{background:var(--teal-soft);color:var(--teal)}.empty{text-align:center;color:var(--muted);padding:28px}.activity{display:grid;gap:10px}.activity-item{display:flex;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#fff}.activity-item i{width:32px;height:32px;display:grid;place-items:center;background:var(--crimson-soft);color:var(--crimson);border-radius:9px}.activity-item strong{font-size:13px}.activity-item span{font-size:12px;color:var(--muted)}.modal{position:fixed;inset:0;background:rgba(25,21,18,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:100;backdrop-filter:blur(4px)}.modal.show{display:flex}.modal-box{width:min(650px,100%);background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden}.modal-head{padding:20px 22px;background:linear-gradient(135deg,var(--red),var(--crimson));color:#fff;display:flex;justify-content:space-between;gap:10px}.modal-head h3{font-family:var(--font-display);font-size:28px}.modal-head button{border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer}.modal-body{padding:18px 22px}.modal-body p{color:var(--muted);line-height:1.6}.toast{position:fixed;right:18px;bottom:18px;background:#191512;color:#fff;padding:13px 16px;border-radius:14px;box-shadow:var(--shadow-lg);display:none;z-index:200;font-size:13px}.toast.show{display:flex;gap:10px}@media(max-width:880px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.topbar{padding:0 14px}.nav span{display:none}.hero-actions{width:100%}}@media(max-width:500px){.page{padding:22px 12px}.stats{grid-template-columns:1fr}.letter{grid-template-columns:1fr}.hero-actions .btn{width:100%;justify-content:center}.nav a,.nav button{padding:8px 10px}}
+  </style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#b8001a">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <div class="topbar">
+    <a href="index.html" class="brand"><div class="brand-icon"><i class="bi bi-envelope-paper"></i></div>Letter<span>Track</span></a>
+    <div class="nav">
+      <a class="active" href="index.html"><i class="bi bi-grid-1x2"></i> <span>Dashboard</span></a>
+      <a href="tracker-letters.html"><i class="bi bi-envelope"></i> <span>Letters</span></a>
+      <button onclick="logout()"><i class="bi bi-box-arrow-right"></i> <span>Logout</span></button>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Online department dashboard</div>
+        <h1>Correspondence control</h1>
+        <p id="welcomeText">Loading department register...</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-outline" onclick="enableBrowserAlerts()"><i class="bi bi-bell"></i> Enable Alerts</button>
+        <a class="btn btn-primary" href="tracker-letters.html?new=1"><i class="bi bi-plus-lg"></i> New Letter</a>
+      </div>
+    </section>
+
+    <section class="alert" id="dueBanner">
+      <i class="bi bi-exclamation-octagon-fill"></i>
+      <div>
+        <strong id="dueBannerTitle">Urgent letters require attention</strong>
+        <p id="dueBannerText">Open the register to update or mark them as replied.</p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat total"><div class="icon"><i class="bi bi-envelope-paper"></i></div><div class="num" id="statTotal">0</div><div class="label">Total Letters</div></div>
+      <div class="stat overdue"><div class="icon"><i class="bi bi-fire"></i></div><div class="num" id="statOverdue">0</div><div class="label">Overdue</div></div>
+      <div class="stat today"><div class="icon"><i class="bi bi-bell"></i></div><div class="num" id="statToday">0</div><div class="label">Due Today</div></div>
+      <div class="stat soon"><div class="icon"><i class="bi bi-clock"></i></div><div class="num" id="statSoon">0</div><div class="label">Due Soon</div></div>
+      <div class="stat"><div class="icon"><i class="bi bi-check2-circle"></i></div><div class="num" id="statDone">0</div><div class="label">Replied</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-header"><h2>Urgent Attention</h2><a class="btn btn-outline" href="tracker-letters.html?filter=overdue"><i class="bi bi-arrow-right"></i> Open Register</a></div>
+        <div class="card-body"><div class="letter-list" id="urgentList"><div class="empty">Loading...</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Recent Activity</h2></div>
+        <div class="card-body"><div class="activity" id="activityList"><div class="empty">No recent activity yet.</div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="dueModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="modalTitle">Due Letter Alert</h3><button onclick="closeDueModal()"><i class="bi bi-x-lg"></i></button></div>
+      <div class="modal-body">
+        <p id="modalText">Some letters require attention.</p>
+        <div class="letter-list" id="modalList" style="margin-top:14px"></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-outline" onclick="closeDueModal()">Close</button>
+          <a class="btn btn-primary" href="tracker-letters.html?filter=overdue"><i class="bi bi-envelope-exclamation"></i> View Letters</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script>
+    let currentUser = null;
+    let lettersCache = [];
+    function esc(s){return String(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+    function fmt(d){if(!d)return '—';return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});} 
+    function daysUntil(d){if(!d)return null;const n=new Date();n.setHours(0,0,0,0);const due=new Date(d+'T00:00:00');return Math.round((due-n)/86400000);} 
+    function getStatus(l){if(l.replied)return 'replied';const d=daysUntil(l.due_date);if(d===null)return 'ok';if(d<0)return 'overdue';if(d===0)return 'today';if(d<=7)return 'soon';return 'ok';}
+    function statusPill(l){const s=getStatus(l);const d=daysUntil(l.due_date);if(s==='overdue')return `<span class="pill pill-overdue">${Math.abs(d)}d overdue</span>`;if(s==='today')return `<span class="pill pill-today">Due today</span>`;if(s==='soon')return `<span class="pill pill-soon">Due in ${d}d</span>`;if(s==='replied')return `<span class="pill pill-ok">Replied</span>`;return `<span class="pill pill-ok">On track</span>`;}
+    function showToast(msg, icon='check-circle'){const t=document.getElementById('toast');t.innerHTML=`<i class="bi bi-${icon}"></i><span>${msg}</span>`;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);} 
+    async function requireLogin(){const {data}=await sb.auth.getSession();if(!data.session){location.href='login.html';return null;}currentUser=data.session.user;document.getElementById('welcomeText').textContent=`Signed in as ${currentUser.email}. These records are loaded from the shared Supabase department database.`;return currentUser;}
+    async function logout(){await sb.auth.signOut();location.href='login.html';}
+    async function loadLetters(){const {data,error}=await sb.from('letters').select('*').order('due_date',{ascending:true});if(error){showToast('Could not load letters: '+error.message,'exclamation-triangle');return [];}lettersCache=data||[];return lettersCache;}
+    function renderLetter(l){return `<div class="letter ${getStatus(l)}"><div><strong>${esc(l.recipient)}</strong><span>${esc(l.subject)} · Ref: ${esc(l.ref||'—')} · Due ${fmt(l.due_date)}</span></div><div>${statusPill(l)}</div></div>`}
+    async function loadActivity(){const {data,error}=await sb.from('letters').select('recipient,subject,updated_at,replied').order('updated_at',{ascending:false}).limit(5);const box=document.getElementById('activityList');if(error||!data||!data.length){box.innerHTML='<div class="empty">No recent activity yet.</div>';return;}box.innerHTML=data.map(l=>`<div class="activity-item"><i class="bi bi-${l.replied?'check-circle':'pencil'}"></i><div><strong>${esc(l.recipient)}</strong><span>${esc(l.subject)}<br>${new Date(l.updated_at).toLocaleString('en-GB')}</span></div></div>`).join('');}
+    function renderDashboard(){const letters=lettersCache;const active=letters.filter(l=>!l.replied);const overdue=active.filter(l=>getStatus(l)==='overdue');const today=active.filter(l=>getStatus(l)==='today');const soon=active.filter(l=>getStatus(l)==='soon');const done=letters.filter(l=>l.replied);document.getElementById('statTotal').textContent=letters.length;document.getElementById('statOverdue').textContent=overdue.length;document.getElementById('statToday').textContent=today.length;document.getElementById('statSoon').textContent=soon.length;document.getElementById('statDone').textContent=done.length;const urgent=[...overdue,...today,...soon].slice(0,8);document.getElementById('urgentList').innerHTML=urgent.length?urgent.map(renderLetter).join(''):'<div class="empty"><i class="bi bi-check-circle"></i><br>No urgent due letters. Everything is calm.</div>';if(urgent.length){document.getElementById('dueBanner').classList.add('show');document.getElementById('dueBannerTitle').textContent=`${urgent.length} letter${urgent.length!==1?'s':''} need attention`;document.getElementById('dueBannerText').textContent=`${overdue.length} overdue, ${today.length} due today, ${soon.length} due within 7 days.`;showDueModal(overdue,today,soon);maybeBrowserNotify(overdue,today,soon);} }
+    function showDueModal(overdue,today,soon){const urgent=[...overdue,...today,...soon];if(!urgent.length)return;document.getElementById('modalTitle').textContent='Due Letter Notification';document.getElementById('modalText').textContent=`Please attend to ${urgent.length} active letter${urgent.length!==1?'s':''}: ${overdue.length} overdue, ${today.length} due today, ${soon.length} due soon.`;document.getElementById('modalList').innerHTML=urgent.slice(0,6).map(renderLetter).join('');setTimeout(()=>document.getElementById('dueModal').classList.add('show'),450);} 
+    function closeDueModal(){document.getElementById('dueModal').classList.remove('show');}
+    function enableBrowserAlerts(){if(!('Notification' in window)){showToast('This browser does not support system notifications','exclamation-triangle');return;}Notification.requestPermission().then(p=>showToast(p==='granted'?'Browser alerts enabled':'Browser alerts not enabled',p==='granted'?'bell':'exclamation-triangle'));}
+    function maybeBrowserNotify(overdue,today,soon){if(!('Notification' in window)||Notification.permission!=='granted')return;const key='lt_due_notice_'+new Date().toISOString().slice(0,10);if(localStorage.getItem(key))return;localStorage.setItem(key,'1');new Notification('LetterTrack due letter alert',{body:`${overdue.length} overdue, ${today.length} due today, ${soon.length} due soon.`,icon:''});}
+    async function init(){const user=await requireLogin();if(!user)return;await loadLetters();renderDashboard();loadActivity();}
+    document.getElementById('dueModal').addEventListener('click',e=>{if(e.target.id==='dueModal')closeDueModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDueModal();});
+    init();
+  </script>
+<script>
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
